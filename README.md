@@ -1,9 +1,10 @@
-# Remanesce
+# Aviva
 
-**O que permanece, renasce.**
+**Moda autoral, feita de denim e de memória.**
 
-Site e e-commerce da Remanesce, marca de denim autoral, e da coleção **O Renascer da Permanência**,
-inspirada na pinha da araucária. Projeto acadêmico.
+Site e e-commerce da **Aviva** (antes chamada Remanesce). **Remanesce** agora é o nome da primeira
+coleção, inspirada na pinha da araucária; a loja também traz peças novas fora da coleção.
+Projeto acadêmico (Grupo 04, Design de Moda, Universidade Anhembi Morumbi).
 
 Site no ar: https://bragahauser-byte.github.io/remanesce/
 
@@ -15,6 +16,7 @@ npm run dev          # http://localhost:3000
 npm run build        # build normal (Vercel / next start)
 npm run build:pages  # export estático para o GitHub Pages (basePath /remanesce)
 npm run lint
+npm run imagens:aviva -- "<pasta nomes das pecas>"  # banners, peças novas e logotipo
 ```
 
 Cada push na `main` publica o site no GitHub Pages pelo workflow `.github/workflows/pages.yml`.
@@ -25,6 +27,8 @@ Cada push na `main` publica o site no GitHub Pages pelo workflow `.github/workfl
 |---|---|
 | Produtos, preços, estoques, histórias | `src/data/products.ts` |
 | Looks e frases | `src/data/looks.ts` |
+| Banners da home (sorteados) | `src/data/banners.ts` |
+| Logotipo e monograma (vetores) | `src/components/brand/aviva-paths.ts` (gerado) |
 | Textos do site, serviços, equipe, cores do manual | `src/data/copy.ts` |
 | Ordem e agrupamento dos looks na galeria | `src/data/collection.ts` |
 | Cores, temas e tipografia (tokens) | `src/styles/tokens.css` |

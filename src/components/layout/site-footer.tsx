@@ -1,31 +1,39 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { useId, useState } from "react";
 import { brand, microcopy, newsletter } from "@/data/copy";
-import { asset } from "@/lib/paths";
+import { AvivaLogo } from "@/components/brand/aviva";
 
 const about = [
   { label: "Sobre nós", href: "/sobre" },
+  { label: "Loja física", href: "/contato" },
   { label: "Raiz · a lenda", href: "/raiz" },
-  { label: "A coleção", href: "/" },
+  { label: "A coleção Remanesce", href: "/pecas?colecao=remanesce" },
   { label: "Manual da marca", href: "/marca" },
+];
+
+const shop = [
+  { label: "Novidades", href: "/pecas?colecao=novas" },
+  { label: "Todas as peças", href: "/pecas" },
+  { label: "Busca", href: "/busca" },
+  { label: "Favoritos", href: "/favoritos" },
 ];
 
 const help = [
   { label: "Contato", href: "/contato" },
   { label: "Sacola", href: "/sacola" },
+  { label: "Minha conta", href: "/conta" },
   { label: "Fale por e-mail", href: `mailto:${brand.email}` },
 ];
 
 /** Título de coluna em PP Pangaia, como "About" e "Assistance" da tela de rodapé. */
 const heading = "t-title font-display font-extralight";
-const link = "label block py-2 transition-opacity duration-300 ease-in-out hover:opacity-50";
+const link = "nav-text block py-2 transition-opacity duration-300 ease-in-out hover:opacity-50";
 
 /**
  * Rodapé (tela PRODUTO SCROLL 5, sem o bege: tudo branco). Três colunas na grade
- * (Sobre, Atendimento e a newsletter), a Sugar apple e o © no pé.
+ * (Sobre, Loja, Atendimento e a newsletter), a assinatura da Aviva e o © no pé.
  */
 export function SiteFooter() {
   const id = useId();
@@ -39,7 +47,7 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="mt-24 border-t border-line bg-[#fff] text-[#111] lg:mt-40">
+    <footer className="mt-24 border-t border-line bg-[#fff] text-[#111] lg:mt-32">
       <div className="grid-site min-h-[70dvh] content-between gap-y-12 pb-[var(--pad)] pt-8 lg:pt-10">
         <nav aria-label="Sobre" className="col-span-3 lg:col-span-4">
           <p className={heading}>Sobre</p>
@@ -54,7 +62,20 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <nav aria-label="Atendimento" className="col-span-3 lg:col-span-4 lg:col-start-6">
+        <nav aria-label="Loja" className="col-span-3 lg:col-span-3 lg:col-start-5">
+          <p className={heading}>Loja</p>
+          <ul className="mt-6 lg:mt-8">
+            {shop.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={link}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Atendimento" className="col-span-3 lg:col-span-3 lg:col-start-8">
           <p className={heading}>Atendimento</p>
           <ul className="mt-6 lg:mt-8">
             {help.map((l) => (
@@ -67,7 +88,7 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <div className="col-span-6 lg:col-span-4 lg:col-start-10">
+        <div className="col-span-6 lg:col-span-4 lg:col-start-11">
           <p className={heading}>
             {newsletter.title}
             <br />
@@ -111,9 +132,9 @@ export function SiteFooter() {
         </div>
 
         <div className="col-span-6 lg:col-span-14">
-          <img src={asset("/images/marca/sugar-apple.webp")} alt="" width={320} height={325} className="mb-6 h-auto w-16 lg:w-[clamp(64px,5.6vw,112px)]" />
+          <AvivaLogo title="Aviva" className="mb-6 h-auto w-16 lg:w-[clamp(72px,5.6vw,112px)]" />
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-            <p className="nav-text">© 2026 Remanesce</p>
+            <p className="nav-text">© 2026 Aviva</p>
             <p className="t-caption text-muted">{microcopy.academic}</p>
           </div>
         </div>

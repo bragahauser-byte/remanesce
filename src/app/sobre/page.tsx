@@ -10,7 +10,7 @@ import { asset } from "@/lib/paths";
 export const metadata: Metadata = {
   title: "Sobre nós",
   description:
-    "A Remanesce e a lenda que a inspira: Curiaçu, a primeira Araucária e a gralha-azul. O renascimento por trás da coleção O Renascer da Permanência.",
+    "A Aviva é uma marca de moda autoral, feita de denim e de memória. Remanesce, a primeira coleção, nasce da pinha da araucária e da lenda de Curiaçu e Guacira.",
 };
 
 /*
@@ -30,9 +30,9 @@ const frames: Record<Frame, string> = {
   4: "Modelo agachada sobre as pedras à beira-mar, com top e pantalona de escamas de denim.",
   5: "Modelo deitada num divã de couro sobre fundo vermelho, com o look de escamas e o vermelho por dentro; uma pinha no chão.",
   6: "Modelo sentada numa poltrona de couro, com vestido de denim, e uma pinha no chão, em preto e branco.",
-  7: "Papel de seda azul-claro estampado com o logotipo Remanesce.",
-  8: "Fita de cetim creme com a Sugar apple bordada em dourado, sobre fundo azul.",
-  9: "Sacola de algodão azul-marinho com o logotipo Remanesce, segurada pelas alças.",
+  7: "Papel de seda azul-claro estampado com o nome da coleção Remanesce.",
+  8: "Fita de cetim creme com um bordado dourado, sobre fundo azul.",
+  9: "Sacola de algodão azul-marinho com o nome da coleção Remanesce, segurada pelas alças.",
 };
 
 /** Foto editorial: a moldura se abre ao entrar na tela e a imagem anda um pouco (parallax). */
@@ -87,7 +87,7 @@ function Caption({ children, page }: { children: string; page: string }) {
 const section = "grid-site mt-[clamp(160px,22vw,400px)] gap-y-12";
 const title = "font-display font-extralight";
 const sections = [
-  { id: "marca", label: "A Remanesce" },
+  { id: "marca", label: "A Aviva" },
   { id: "lenda", label: "A lenda" },
   { id: "tempo", label: "Permanência e renascimento" },
   { id: "cuidado", label: "O cuidado" },
@@ -134,10 +134,10 @@ export default function AboutPage() {
         </p>
       </header>
 
-      {/* ------------------------------------------------------- 01 A Remanesce */}
+      {/* ------------------------------------------------------------ 01 A Aviva */}
       <section aria-labelledby="marca-titulo" className={section}>
         <Folio n="01" id="marca">
-          A Remanesce
+          A Aviva
         </Folio>
         <h2 id="marca-titulo" data-reveal="up" className={`${title} display-2xl col-span-6 mt-8 lg:col-span-10 lg:mt-16`}>
           {brand.signature}
@@ -150,12 +150,12 @@ export default function AboutPage() {
 
         <div className="t-body col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-[clamp(240px,24vw,420px)]">
           <p data-reveal="up" className="t-lead dropcap">
-            A coleção “O Renascer da Permanência” nasce da pinha da araucária, no encontro entre a natureza da árvore, a sua
-            importância para o Paraná e a lenda que ela carrega.
+            Cada peça nasce do que já existe: o tecido que dura, a técnica que atravessa gerações, a paisagem do Paraná. Trabalhamos
+            com denim 99% algodão e 1% elastano, escolhido por durar, para ser usado por muitos anos e atravessar estações, não tendências.
           </p>
           <p data-reveal="up" className="mt-6 text-secondary">
-            Ela propõe uma reflexão sobre aquilo que é permanente e renasce de outra forma, mesmo diante das perdas e das
-            transformações da vida. {manifesto[1]}
+            Remanesce, nossa primeira coleção, nasce da pinha da araucária e da lenda indígena de Curiaçu e Guacira. As escamas da
+            pinha viram camadas de jeans; o vermelho do pinhão aparece só por dentro, nos travetes e no forro. {manifesto[1]}
           </p>
           <p data-reveal="up" className="mt-6 text-secondary">
             {manifesto[2]} {manifesto[3]}
@@ -255,7 +255,7 @@ export default function AboutPage() {
           </div>
         </div>
         <p className="t-caption col-span-6 max-w-[48em] text-muted lg:col-span-5 lg:col-start-5">
-          Fonte: reportagem da {story.source}, publicada em {story.date}. Texto organizado em seções pela Remanesce; a lenda é de origem
+          Fonte: reportagem da {story.source}, publicada em {story.date}. Texto organizado em seções pela Aviva; a lenda é de origem
           indígena e não é de autoria da marca.
         </p>
       </article>

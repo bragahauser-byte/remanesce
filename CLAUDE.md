@@ -3,8 +3,28 @@
 Contexto permanente para o Claude Code. A especificação completa está em `PROMPT.md` (v2; a direção de arte atual é a v4, abaixo).
 
 ## Projeto
-Site + e-commerce funcional da marca de denim autoral **Remanesce**, coleção
-**"O Renascer da Permanência"** (tema: pinha da araucária). Projeto acadêmico.
+Site + e-commerce funcional da marca **Aviva** (rebrand de nov/2026; antes a marca se chamava Remanesce).
+**Remanesce** é o nome da primeira COLEÇÃO (tema: pinha da araucária). Há peças novas fora da coleção.
+Projeto acadêmico.
+
+## Direção de arte (v5 · Aviva, 23/nov/2026) — vale sobre a v4 abaixo
+- Inspiração: zara.com/br (home em telas, grade, menu do app) e o header da Givenchy (pasta
+  `materiais aviva/update header`, local). Telas da equipe no Figma `lrJ5Gvg5YJz9SnhVoVXYg8`, página "site".
+- Header (`components/layout/header.tsx`): MENU · REMANESCE · NOVIDADES à esquerda, monograma AV no
+  centro (abaixo da linha no desktop), BUSCA · SACOLA · CONTA à direita; no celular, ícones finos de 1 px
+  (`components/icons/fine.tsx`). Transparente sobre o banner da home e sobre a metade cinza da peça;
+  branco no resto; azul na sacola (AVIVA + FECHAR); etapas no checkout. Medidas em `--header-h`, `--bar-top`,
+  `--mark-h`, `--mark-top` (tokens.css).
+- Logotipo: `components/brand/aviva.tsx` (AvivaMark, AvivaWordmark, AvivaLogo), vetores gerados de
+  `branding/*.svg` por `npm run imagens:aviva`. O V do monograma usa `--logo-red`. A fruta (Sugar apple) saiu.
+- Home: banner sorteado (`data/banners.ts`, 7 fotos, versão celular), fileira dos looks, telas de produto
+  (`FeaturePanel`) e grades. Rotas novas: `/pecas` (filtros ?colecao= e ?categoria=), `/produto/[slug]`
+  (split Givenchy, cores com `?cor=`), `/busca`, `/favoritos`, `/conta` (login simulado). Menu estilo Zara
+  (`components/layout/menu.tsx`): abas Remanesce · Novidades · Peças · Aviva.
+- Catálogo (`data/products.ts`): 13 peças da coleção com nomes e preços da ficha da equipe e 18 peças novas
+  (`produtos novos.txt`), com cores (`colors`). Looks renomeados pela ficha: a pasta `bractea` é o look
+  **Gralha** e a pasta `gralha` é o look **Pinha** (campo `folder` em `data/looks.ts`).
+- A sacola guarda a cor (`CartLine.color`). Paleta: branco, preto #0D0D0D, azul #263054, vermelho pinhão #A23E26.
 
 ## Direção de arte (v4, novembro de 2026)
 - Telas de referência da equipe em `updates novembro/` (pasta local, fora do git): HOME, HOME - HOVER

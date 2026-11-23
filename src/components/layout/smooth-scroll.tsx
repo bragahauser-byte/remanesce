@@ -1,7 +1,6 @@
 "use client";
 
 import Lenis from "lenis";
-import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { useReducedMotion } from "@/lib/hooks";
 
@@ -14,18 +13,16 @@ export function getLenis() {
 
 export function SmoothScroll() {
   const reduced = useReducedMotion();
-  // No início a página não rola na vertical: a galeria horizontal toma a roda do mouse.
-  const home = usePathname() === "/";
 
   useEffect(() => {
-    if (reduced || home) return;
+    if (reduced) return;
     const lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
     instance = lenis;
     return () => {
       lenis.destroy();
       instance = null;
     };
-  }, [reduced, home]);
+  }, [reduced]);
 
   return null;
 }

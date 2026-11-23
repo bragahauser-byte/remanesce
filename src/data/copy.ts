@@ -6,17 +6,19 @@
 import { SITE_URL } from "@/lib/paths";
 
 export const brand = {
-  name: "Remanesce",
-  signature: "O que permanece, renasce.",
-  collection: "O Renascer da Permanência",
-  collectionLabel: "Coleção 01 · Denim e vermelho",
+  name: "Aviva",
+  signature: "Moda autoral, feita de denim e de memória.",
+  /** Primeira coleção da marca (antes, a marca também se chamava Remanesce). */
+  collection: "Remanesce",
+  collectionLabel: "Coleção Remanesce · Denim e vermelho",
   description:
-    "Denim autoral que transforma a pinha da araucária em roupa: peças que guardam memória, atravessam gerações e renascem em novas formas.",
+    "Aviva é uma marca de moda autoral, feita de denim e de memória. Remanesce, a primeira coleção, transforma a pinha da araucária em roupa; as peças novas trazem sarja, nylon e musseline em verde, azul e vermelho.",
   // Dados fictícios: projeto acadêmico.
   cnpj: "00.000.000/0001-00",
-  city: "Curitiba · Paraná",
-  email: "contato@remanesce.com.br",
-  instagram: "https://instagram.com/remanesce",
+  city: "São Paulo · SP",
+  email: "contato@aviva.com.br",
+  phone: "11 97846-8453",
+  instagram: "https://instagram.com/aviva",
   siteUrl: SITE_URL,
 };
 
@@ -32,9 +34,10 @@ export const contact = {
   intro:
     "Acreditamos que cada detalhe conta uma história. Nossa marca nasce do encontro entre criatividade, identidade e expressão, valorizando a autenticidade em cada criação. Estamos sempre abertos a novas conexões, parcerias e oportunidades. Seja para conhecer melhor nosso trabalho, esclarecer dúvidas ou compartilhar uma ideia, será um prazer conversar com você.",
   channels: [
-    { label: "E-mail", value: "contato@remanesce.com.br", href: "mailto:contato@remanesce.com.br" },
-    { label: "Instagram", value: "@remanesce", href: "https://instagram.com/remanesce" },
-    { label: "Ateliê", value: "Curitiba · Paraná", href: null },
+    { label: "E-mail", value: "contato@aviva.com.br", href: "mailto:contato@aviva.com.br" },
+    { label: "Telefone", value: "11 97846-8453", href: "tel:+5511978468453" },
+    { label: "Instagram", value: "@aviva", href: "https://instagram.com/aviva" },
+    { label: "Ateliê", value: "São Paulo, SP", href: null },
   ],
   note: "Reparo, ajuste e ressignificação de peças: escreva para o mesmo e-mail.",
 } as const;
@@ -46,7 +49,7 @@ export const hero = {
 export const manifesto = [
   "Somos feitos do que permanece.",
   "Da árvore que atravessa dois séculos. Da semente guardada na terra. Da receita que a avó ensinou sem escrever.",
-  "A Remanesce nasce da pinha da araucária e de tudo que ela ensina: que a permanência não é ficar parado, é continuar existindo em outra forma.",
+  "A coleção Remanesce nasce da pinha da araucária e de tudo que ela ensina: que a permanência não é ficar parado, é continuar existindo em outra forma.",
   "Cada peça é denim. Cada escama, uma memória. E, por dentro, o vermelho que ninguém vê, mas que sustenta tudo.",
 ];
 
@@ -81,7 +84,7 @@ export const raiz = {
   treesBase: 1284,
 };
 
-export const servicesIntro = "Uma peça Remanesce não termina. Ela se transforma com você.";
+export const servicesIntro = "Uma peça Aviva não termina. Ela se transforma com você.";
 
 export const newsletter = {
   title: "Receba as próximas sementes.",
@@ -93,7 +96,7 @@ export const newsletter = {
 
 export const microcopy = {
   emptyBag: "Sua sacola ainda é semente.",
-  emptyBagCta: "Ver a coleção",
+  emptyBagCta: "Ver as peças",
   emptySaved: "Nada guardado ainda. A gralha também começa com um pinhão.",
   added: "Guardado na sacola.",
   orderConfirmed: "Pedido recebido. Uma araucária já tem seu nome.",
@@ -109,7 +112,7 @@ export const services = [
     icon: "agulha",
     line: "Costura, troca de escamas danificadas, botões e zíperes, por toda a vida da peça.",
     detail:
-      "Toda peça Remanesce tem reparo gratuito enquanto existir. Uma escama que se soltou, um zíper cansado, uma costura aberta: a peça volta ao ateliê e retorna inteira, com a marca do tempo preservada.",
+      "Toda peça Aviva tem reparo gratuito enquanto existir. Uma escama que se soltou, um zíper cansado, uma costura aberta: a peça volta ao ateliê e retorna inteira, com a marca do tempo preservada.",
   },
   {
     key: "ajuste",
@@ -125,7 +128,7 @@ export const services = [
     icon: "geracoes",
     line: "A memória da sua família, em outra forma.",
     detail:
-      "Traga uma peça antiga sua, ou de alguém da família. Nós a transformamos em uma peça Remanesce, com escamas e detalhes em vermelho. O que foi vivido não se perde: renasce.",
+      "Traga uma peça antiga sua, ou de alguém da família. Nós a transformamos em uma peça Aviva, com escamas e detalhes em vermelho. O que foi vivido não se perde: renasce.",
   },
 ] as const;
 
@@ -179,7 +182,7 @@ export const chapters = {
         text: "Desde então, a gralha enterra os pinhões, escondendo dos inimigos o sangue do amado. De cada semente guardada nasce outra araucária. O amor permanece, em outra forma.",
       },
     ],
-    credit: "Lenda da tradição oral paranaense, recontada a partir do conceito da equipe Remanesce.",
+    credit: "Lenda da tradição oral paranaense, recontada a partir do conceito da equipe Aviva (coleção Remanesce).",
   },
 };
 
@@ -230,7 +233,7 @@ export const palette = [
 
 /*
  * Sobre nós: reportagem da RPC sobre a lenda da Araucária (texto da fonte, só
- * organizado em seções). A lenda é da tradição indígena; a Remanesce não é autora.
+ * organizado em seções). A lenda é da tradição indígena; a Aviva não é autora.
  */
 export const aboutStory = {
   title: "Folclore brasileiro: o que a Araucária, símbolo do Paraná, tem em comum com a novela Renascer?",

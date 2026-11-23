@@ -8,7 +8,7 @@ import { looks } from "@/data/looks";
 export const metadata: Metadata = {
   title: "Raiz",
   description:
-    "As origens da Remanesce: a araucária no Paraná, a memória passada de geração em geração, a lenda de Curiaçu e Guacira e o denim que volta à terra.",
+    "As origens da coleção Remanesce, da Aviva: a araucária no Paraná, a memória passada de geração em geração, a lenda de Curiaçu e Guacira e o denim que volta à terra.",
 };
 
 export default function RootsPage() {

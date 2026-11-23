@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { BrandSymbol } from "@/components/brand/logo";
+import { AvivaMark } from "@/components/brand/aviva";
 import { Stitch } from "@/components/brand/textures";
 import { Icon } from "@/components/icons/icon";
 import { ProductImage } from "@/components/shop/product-image";
@@ -47,7 +47,7 @@ export default async function PassportPage({ params }: PageProps<"/passaporte/[c
         </div>
         <div className="md:col-span-6 md:col-start-7">
           <div className="flex items-center gap-3">
-            <BrandSymbol size={32} />
+            <AvivaMark title="Aviva" className="h-8 w-auto" />
             <p className="label text-cobre">Passaporte da Peça</p>
           </div>
           <h1 className="mt-6 font-display text-h1 font-extralight tracking-[-0.02em] text-tinta">{product.name}</h1>
@@ -96,7 +96,7 @@ export default async function PassportPage({ params }: PageProps<"/passaporte/[c
           <div className="md:col-span-4">
             <p className="label text-cobre">Onde ela virou árvore</p>
             <p className="serif mt-3 text-h3">{point.city}</p>
-            <p className="mt-3 text-small text-tinta/70">Um dos cinco pontos de plantio da Remanesce no Paraná (exemplo do projeto acadêmico).</p>
+            <p className="mt-3 text-small text-tinta/70">Um dos cinco pontos de plantio da Aviva no Paraná (exemplo do projeto acadêmico).</p>
           </div>
           <div className="text-tinta md:col-span-7 md:col-start-6">
             <ParanaMap highlight={point.city} />

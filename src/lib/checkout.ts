@@ -180,13 +180,13 @@ export function validExpiry(value: string, now = new Date()) {
 
 export function newOrderId() {
   const n = Math.floor(1000 + Math.random() * 9000);
-  return `RMN-${new Date().getFullYear()}-${n}`;
+  return `AVV-${new Date().getFullYear()}-${n}`;
 }
 
 /** Payload Pix de exemplo (BR Code estático, sem valor real de cobrança). */
 export function pixPayload(orderId: string, amount: number) {
   const field = (id: string, value: string) => `${id}${String(value.length).padStart(2, "0")}${value}`;
-  const account = field("00", "br.gov.bcb.pix") + field("01", "demo@remanesce.com.br");
+  const account = field("00", "br.gov.bcb.pix") + field("01", "demo@aviva.com.br");
   const body =
     field("00", "01") +
     field("26", account) +

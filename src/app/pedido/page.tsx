@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Pedido recebido", robots: { index: f
 
 export default function OrderPage() {
   return (
-    <div className="container-x pt-[calc(var(--spacing-header)+3rem)] md:pt-[calc(var(--spacing-header)+5rem)]">
+    <div className="px-[var(--pad)] pb-16 pt-[calc(var(--header-h)+2rem)] lg:pt-[calc(var(--header-h)+3rem)]">
       <Suspense fallback={<div className="min-h-[60vh]" />}>
         <OrderView />
       </Suspense>

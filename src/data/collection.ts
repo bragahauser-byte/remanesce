@@ -25,9 +25,9 @@ export type Edit = {
 
 /**
  * Ordem da vitrine (galeria do início, menu, "próximo look"). Raiz abre a coleção e
- * Bráctea ocupa a quinta posição; os outros looks seguem a ordem da coleção.
+ * Gralha e Pinha fecham a fileira.
  */
-const showcase = ["raiz", "semente", "curiacu", "guacira", "bractea", "gralha"];
+const showcase = ["raiz", "semente", "curiacu", "guacira", "gralha", "pinha"];
 
 const ordered = showcase.map((slug) => looks.find((l) => l.slug === slug)!);
 

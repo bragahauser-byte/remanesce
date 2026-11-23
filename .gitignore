@@ -57,3 +57,6 @@ yarn-error.log*
 
 # Materiais da atualização de novembro (telas, fotos originais): o site usa as versões em public/
 /updates novembro/
+
+# Materiais da atualização Aviva (branding, banners, fichas, fotos das peças novas): o site usa as versões geradas em public/
+/materiais aviva/

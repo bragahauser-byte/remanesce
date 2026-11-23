@@ -92,7 +92,7 @@ export function LookHero({ edit }: { edit: Edit }) {
               </span>
             </p>
             <p className="col-span-3">
-              O Renascer da Permanência
+              Coleção Remanesce
               <br />
               <span className="text-muted">{priceRange(edit)}</span>
             </p>

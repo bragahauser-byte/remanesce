@@ -22,7 +22,7 @@ type AccountState = {
   book: (booking: Booking) => void;
 };
 
-/** "Minha Remanesce": login simulado (só nome e e-mail) e serviços agendados. */
+/** "Minha Aviva": login simulado (só nome e e-mail) e serviços agendados. */
 export const useAccount = create<AccountState>()(
   persist(
     (set) => ({

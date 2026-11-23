@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Checkout", robots: { index: false } 
 
 export default function CheckoutPage() {
   return (
-    <div className="container-x pb-10 pt-[calc(var(--spacing-header)+2.5rem)] md:pt-[calc(var(--spacing-header)+4rem)]">
+    <div className="px-[var(--pad)] pb-16 pt-[calc(var(--header-h)+2rem)] lg:pt-[calc(var(--header-h)+3rem)]">
       <CheckoutView />
     </div>
   );

@@ -21,7 +21,9 @@ type FigureProps = {
 
 /** "…-1600.webp" → srcset com a versão de 800 px. Outros arquivos não têm variações. */
 export function srcSetOf(src: string) {
-  return src.endsWith("-1600.webp") ? `${src.replace(/-1600\.webp$/, "-800.webp")} 800w, ${src} 1600w` : undefined;
+  if (src.endsWith("-1600.webp")) return `${src.replace(/-1600\.webp$/, "-800.webp")} 800w, ${src} 1600w`;
+  if (src.endsWith("-800.webp")) return `${src} 800w, ${src.replace(/-800\.webp$/, "-1600.webp")} 1600w`;
+  return undefined;
 }
 
 /**

@@ -1,5 +1,7 @@
 /*
- * Os seis looks da coleção O Renascer da Permanência.
+ * Os seis looks da coleção Remanesce (marca Aviva).
+ * Nomes conforme a ficha técnica da equipe (nov/2026): o look que era "Bráctea" agora é Gralha
+ * e o antigo "Gralha" agora é Pinha; as pastas de fotos mantêm os nomes antigos (`folder`).
  * Fotos em public/images/pecas/<look>/ (geradas por `npm run imagens` a partir de
  * "modelos e roupas/"): frente e atrás com a modelo, e as peças sozinhas sobre branco.
  * A ordem aqui é a numeração da coleção (códigos RMN-0N); a ordem da vitrine fica em
@@ -11,6 +13,8 @@ import { asset } from "@/lib/paths";
 export type Look = {
   number: number;
   slug: string;
+  /** Pasta das fotos em public/images/pecas/. */
+  folder: string;
   name: string;
   line: string;
   /** Descrição curta para alt e textos de apoio. */
@@ -41,20 +45,22 @@ const film = (look: string) => ({ poster: asset(`/images/pecas/${look}/filme-240
 export const looks: Look[] = [
   {
     number: 1,
-    slug: "bractea",
-    name: "Bráctea",
-    line: "A pinha começa a se abrir.",
-    description: "Top cropped de gola alta com escamas em um ombro e saia midi assimétrica com cascata de escamas e barra desfiada.",
+    slug: "gralha",
+    folder: "bractea",
+    name: "Gralha",
+    line: "Uma asa aberta, levando a semente adiante.",
+    description: "Top de uma alça com camadas removíveis em um ombro e saia de barra assimétrica com cascata de camadas no quadril.",
     front: photo("bractea", "frente"),
     back: photo("bractea", "atras"),
     fit: "cover",
     manifesto:
-      "As brácteas são as escamas que protegem a pinha antes de ela se abrir. Aqui elas descem em cascata por um ombro só e pela saia, cortadas uma a uma de retalhos de denim. A barra desfiada é o tempo agindo: a peça não termina na costura, continua no uso, como a árvore que muda de forma sem deixar de ser a mesma.",
+      "A gralha-azul enterra pinhões pensando que são gotas do sangue de Curiaçu, e assim planta florestas sem saber. As camadas sobem por um ombro como uma asa aberta e descem em cascata pela saia, cortadas uma a uma do próprio denim. A barra assimétrica deixa a peça sempre em voo: ela não termina na costura, continua no uso.",
     film: film("bractea"),
   },
   {
     number: 2,
     slug: "semente",
+    folder: "semente",
     name: "Semente",
     line: "Cada losango guarda o que vai nascer.",
     description: "Vestido midi de denim em recortes de losango, com travetes vermelhos em cada encontro e barra em pontas.",
@@ -68,6 +74,7 @@ export const looks: Look[] = [
   {
     number: 3,
     slug: "curiacu",
+    folder: "curiacu",
     name: "Curiaçu",
     line: "De pé, como a árvore que ele virou.",
     description: "Top frente única de gola camisa com zíper e pantalona de cintura alta com escamas descendo pelas laterais.",
@@ -81,6 +88,7 @@ export const looks: Look[] = [
   {
     number: 4,
     slug: "guacira",
+    folder: "guacira",
     name: "Guacira",
     line: "O vermelho escondido sob as escamas.",
     description: "Top de ombro único coberto de escamas e saia longa de escamas com fenda e franjas vermelhas por baixo.",
@@ -94,6 +102,7 @@ export const looks: Look[] = [
   {
     number: 5,
     slug: "raiz",
+    folder: "raiz",
     name: "Raiz",
     line: "O que corre por dentro, de geração em geração.",
     description: "Jaqueta bomber cropped com losangos vermelhos nas costuras, top faixa e calça wide leg com recortes em losango vermelho.",
@@ -106,15 +115,16 @@ export const looks: Look[] = [
   },
   {
     number: 6,
-    slug: "gralha",
-    name: "Gralha",
-    line: "Asas de escama, levando a semente adiante.",
-    description: "Jaqueta cropped de ombros vazados com mangas de escamas forradas de vermelho e minissaia de escamas com pontas vermelhas.",
+    slug: "pinha",
+    folder: "gralha",
+    name: "Pinha",
+    line: "A pinha inteira, escama por escama.",
+    description: "Jaqueta cropped de ombros vazados com mangas de camadas, capa saia removível de camadas com pontas vermelhas e short five pockets.",
     front: photo("gralha", "frente"),
     back: photo("gralha", "atras"),
     fit: "cover",
     manifesto:
-      "A gralha enterra pinhões pensando que são gotas do sangue de Curiaçu, e assim planta florestas sem saber. A jaqueta tem os ombros vazados e mangas de escamas forradas de vermelho, como asas abertas; a minissaia termina em pontas vermelhas. É o look do movimento: levar a semente adiante.",
+      "A pinha guarda cada pinhão entre escamas, até o dia em que se abre e solta tudo de uma vez. A jaqueta tem os ombros vazados e mangas de camadas; a capa saia se veste por cima do short e se tira em segundos, com as pontas vermelhas aparecendo entre as escamas. Um look que se monta e desmonta, como a pinha que se abre.",
     film: film("gralha"),
   },
 ];

@@ -43,9 +43,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: brand.name,
-    title: `${brand.name} · ${brand.collection}`,
+    title: `${brand.name} · coleção ${brand.collection}`,
     description: brand.description,
-    images: [{ url: asset("/images/og.jpg"), width: 1200, height: 630, alt: "Looks da coleção O Renascer da Permanência" }],
+    images: [{ url: asset("/images/og.jpg"), width: 1200, height: 630, alt: "Aviva · looks da coleção Remanesce" }],
   },
   twitter: { card: "summary_large_image" },
 };

@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons/icon";
 import { OrderSummary } from "@/components/shop/order-summary";
 import { microcopy, raiz } from "@/data/copy";
+import { getColor } from "@/data/products";
 import { addBusinessDays, newOrderId, shippingOptions, totals } from "@/lib/checkout";
 import type { Delivery, Identity } from "@/lib/checkout-schemas";
 import { formatBRL } from "@/lib/format";
@@ -13,6 +14,7 @@ import { useHydrated } from "@/lib/hooks";
 import { useAccount } from "@/lib/store/account";
 import { useCart } from "@/lib/store/cart";
 import { useOrders, type Order } from "@/lib/store/orders";
+import { useUI } from "@/lib/store/ui";
 import { PaymentStep, type Payment } from "./payment-step";
 import { CheckoutProgress } from "./progress";
 import { DeliveryStep, IdentityStep } from "./steps";
@@ -38,6 +40,12 @@ function CheckoutFlow() {
   const [delivery, setDelivery] = useState<Delivery | null>(null);
   const [ship, setShip] = useState<{ state: string | null; id: Delivery["shipping"] | null }>({ state: null, id: null });
   const [placing, setPlacing] = useState(false);
+  const setCheckoutStep = useUI((s) => s.setCheckoutStep);
+
+  // Header: identificação e endereço = 1 Entrega; pagamento = 2 Pagamento (o pedido é a 3).
+  useEffect(() => {
+    setCheckoutStep(step <= 2 ? 1 : 2);
+  }, [step, setCheckoutStep]);
 
   const base = totals(lines, coupon);
   const options = ship.state ? shippingOptions(ship.state, base.subtotal, !!base.coupon?.freeShipping) : [];
@@ -89,7 +97,14 @@ function CheckoutFlow() {
       shipping: { id: option.id, label: option.label, days: option.days, price: option.price },
       payment,
       coupon: t.coupon?.code,
-      items: t.detailed.map((l) => ({ slug: l.slug, code: l.product.code, name: l.product.name, size: l.size, qty: l.qty, price: l.product.price })),
+      items: t.detailed.map((l) => ({
+        slug: l.slug,
+        code: l.product.code,
+        name: l.color ? `${l.product.name} · ${getColor(l.product, l.color).name}` : l.product.name,
+        size: l.size,
+        qty: l.qty,
+        price: l.product.price,
+      })),
       subtotal: t.subtotal,
       discount: t.discount,
       total: t.total,
@@ -106,7 +121,7 @@ function CheckoutFlow() {
     <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
       <div>
         <div className="flex items-baseline justify-between gap-4">
-          <h1 className="label-lg text-cobre">Finalizar compra</h1>
+          <h1 className="display-s font-display font-[200]">{step <= 2 ? "Entrega" : "Pagamento"}</h1>
           <span className="label text-tinta/50">Pedido {orderId}</span>
         </div>
         <div className="mt-6">
