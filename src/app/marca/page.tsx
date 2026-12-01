@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { AvivaLogo, AvivaMark, AvivaWordmark } from "@/components/brand/aviva";
 import { IconAccount, IconArrowRight, IconBag, IconClose, IconHeart, IconMenu, IconPlus, IconSearch } from "@/components/icons/fine";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { banners } from "@/data/banners";
+import { desktopBanners } from "@/data/banners";
 import { asset } from "@/lib/paths";
 
 export const metadata: Metadata = {
@@ -122,12 +122,9 @@ export default function BrandPage() {
         <Section id="aplicacoes" n="05" title="Aplicações" intro="Header no padrão das maisons: navegação pequena nas pontas, o monograma no centro e o logotipo no pé da foto. A gralha-azul, desenhada à mão, acompanha a sacola e o contato.">
           <div className="grid gap-[var(--gap)] md:grid-cols-[2fr_1fr]">
             <figure className="relative aspect-[16/10] overflow-hidden bg-azul">
-              <img src={banners[2].desktopSmall} alt={banners[2].alt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <img src={desktopBanners[2].small} alt={desktopBanners[2].alt} className="absolute inset-0 h-full w-full object-cover object-left" loading="lazy" />
               <div className="absolute inset-x-0 top-4 flex justify-center text-[#fff] [--logo-red:#c2352b]">
                 <AvivaMark className="h-8 w-auto" />
-              </div>
-              <div className="absolute inset-x-0 bottom-4 flex justify-center text-[#fff]">
-                <AvivaWordmark className="h-4 w-auto" />
               </div>
             </figure>
             <figure className="grid place-items-center border border-line bg-[#fff] p-8">

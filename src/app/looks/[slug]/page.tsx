@@ -39,7 +39,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
         const side = flip ? (edit.startSide === "left" ? "right" : "left") : edit.startSide;
         return <PieceBlock key={piece.slug} piece={piece} index={i} side={side} />;
       })}
-      <Film poster={edit.film.poster} video={edit.film.video} alt={`Look ${edit.title} no estúdio, de corpo inteiro.`} />
+      <Film poster={edit.film.poster} pair={edit.film.pair} video={edit.film.video} alt={`Look ${edit.title} na mata, na campanha da coleção Remanesce.`} />
       <NextBlock
         kicker="próximo look"
         title={next.title}

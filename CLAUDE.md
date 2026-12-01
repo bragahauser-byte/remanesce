@@ -7,6 +7,18 @@ Site + e-commerce funcional da marca **Aviva** (rebrand de nov/2026; antes a mar
 **Remanesce** é o nome da primeira COLEÇÃO (tema: pinha da araucária). Há peças novas fora da coleção.
 Projeto acadêmico.
 
+## Atualização de dezembro (01/dez/2026) — vale sobre a v5 abaixo
+- Imagens por IA saíram. Fotos reais da campanha geradas por `npm run imagens:dezembro -- "<Desktop/AVIVA>"`
+  (`scripts/preparar-dezembro.mjs`): `public/images/pecas/<look>/<N>-{800,1600}.webp` (N = número do arquivo
+  da equipe; pasta = slug do look) e `src/data/remanesce-fotos.ts` (fotos de cada peça e de cada conjunto).
+- Peça da coleção: fotos da pasta dela, depois frente e segunda vista do look (`backLabel` em `data/looks.ts`).
+  Filme do look = duas fotos verticais lado a lado (`film.poster` + `film.pair`).
+- Banners: séries separadas `desktopBanners` (4, 1920 × 1080) e `mobileBanners` (7, 1080 × 1920); o logotipo
+  AVIVA já vem na arte (o hero não desenha outro). Tela em pé usa a série de celular.
+- Preços da coleção = tabela oficial de dez/2026. Shorts Cora com as fotos corrigidas (sem a manga).
+- Sobre nós: a reportagem da novela saiu inteira; o texto da marca é o do `AVIVA.docx` (`aboutText`); o
+  "O cuidado" mostra os mockups das etiquetas (`public/images/sobre/etiqueta-*.webp`, do `tg aviva.pdf`).
+
 ## Direção de arte (v5 · Aviva, 23/nov/2026) — vale sobre a v4 abaixo
 - Inspiração: zara.com/br (home em telas, grade, menu do app) e o header da Givenchy (pasta
   `materiais aviva/update header`, local). Telas da equipe no Figma `lrJ5Gvg5YJz9SnhVoVXYg8`, página "site".

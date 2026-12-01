@@ -55,7 +55,7 @@ export function LookHero({ edit }: { edit: Edit }) {
   const pieces = edit.pieces.length;
   const views = [
     { key: "frente", label: "Frente", src: edit.image.front, alt: edit.image.alt },
-    { key: "costas", label: "Costas", src: edit.image.back, alt: edit.image.backAlt },
+    { key: "costas", label: edit.image.backLabel, src: edit.image.back, alt: edit.image.backAlt },
   ];
 
   // Celular: as vistas deslizam na horizontal; o rótulo ativo acompanha a rolagem.
@@ -100,7 +100,7 @@ export function LookHero({ edit }: { edit: Edit }) {
         </div>
       </div>
 
-      {/* Foto do look: frente e costas (no desktop elas se cruzam; no celular deslizam). */}
+      {/* Foto do look: frente e segunda vista (no desktop elas se cruzam; no celular deslizam). */}
       <div className="relative order-1 col-span-6 pt-[var(--header-h)] lg:order-2 lg:col-span-7 lg:col-start-8">
         <div
           ref={scrollerRef}

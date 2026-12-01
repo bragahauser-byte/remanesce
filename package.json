@@ -11,7 +11,8 @@
     "recortar": "node scripts/recortar-roupas.mjs",
     "imagens": "node scripts/preparar-imagens.mjs",
     "imagens:novembro": "node scripts/preparar-novembro.mjs",
-    "imagens:aviva": "node scripts/preparar-aviva.mjs"
+    "imagens:aviva": "node scripts/preparar-aviva.mjs",
+    "imagens:dezembro": "node scripts/preparar-dezembro.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -24,10 +24,10 @@ export default function ContactPage() {
         <figure className="order-3 col-span-6 lg:order-1 lg:col-span-5 lg:col-start-1 lg:row-start-1">
           <div data-intro-image className="aspect-[596/719] w-full overflow-hidden bg-panel lg:w-[var(--card-w)]">
             <img
-              src={asset("/images/sobre/frame-7-1600.webp")}
-              srcSet={`${asset("/images/sobre/frame-7-800.webp")} 800w, ${asset("/images/sobre/frame-7-1600.webp")} 1600w`}
+              src={asset("/images/pecas/guacira/455-1600.webp")}
+              srcSet={`${asset("/images/pecas/guacira/455-800.webp")} 800w, ${asset("/images/pecas/guacira/455-1600.webp")} 1600w`}
               sizes="(min-width: 1025px) 36vw, 100vw"
-              alt="Papel de seda azul-claro estampado com o logotipo Remanesce, sobre fundo azul."
+              alt="Modelo com o Cropped Guacira e a Bermuda Guacira diante de uma árvore coberta de musgo."
               className="h-full w-full object-cover"
             />
           </div>

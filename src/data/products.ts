@@ -1,7 +1,8 @@
 /*
  * Catálogo da Aviva (nov/2026).
  * - Coleção Remanesce: as 13 peças das fichas técnicas (Grupo 04, Design de Moda UAM), com os
- *   nomes e preços da ficha da equipe. Fotos em public/images/pecas/<pasta do look>/.
+ *   nomes da ficha da equipe e os preços da tabela oficial de dez/2026. Fotos reais da campanha em
+ *   public/images/pecas/<look>/ (quais são de cada peça: remanesce-fotos.ts).
  * - Peças novas (fora da coleção): textos e preços enviados pela equipe em 18/nov
  *   ("produtos novos.txt"); ilustrações em public/images/novas/ (npm run imagens:aviva).
  * Preços em centavos. Estoques são fictícios (projeto acadêmico).
@@ -9,6 +10,7 @@
 
 import { asset } from "@/lib/paths";
 import { getLook, photo } from "./looks";
+import { piecePhotos } from "./remanesce-fotos";
 
 export type Category = "jaquetas" | "tops" | "blusas" | "vestidos" | "macacoes" | "calcas" | "saias" | "shorts" | "conjuntos";
 
@@ -99,24 +101,30 @@ const CARE_LIGHT = ["Lavar à mão ou em ciclo delicado, em água fria.", "Não 
 
 const INDIGO: Omit<ColorOption, "images"> = { key: "indigo", name: "Índigo · vermelho pinhão", hex: "#1d2436", accent: "#7a1a14" };
 
-/** Peça com foto própria: a foto sozinha abre a lista; as do look vêm depois. */
-function pieceImages(n: number, piece: string, shot: "topo" | "inferior" | "peca" | "faixa" | null) {
+/**
+ * Fotos da peça (pasta dela em "coleção remanesce", na ordem da equipe) e, depois, a frente e a
+ * segunda vista do look. Peça sem pasta própria usa só as do look.
+ */
+function pieceImages(slug: string, n: number, piece: string) {
   const look = getLook(n)!;
-  const front: ProductImage = { src: look.front, kind: "look", fit: look.fit, alt: `${piece}, vista de frente, no look ${look.name}` };
-  const back: ProductImage = { src: look.back, kind: "look", fit: look.fit, alt: `${piece}, vista de costas, no look ${look.name}` };
-  const own: ProductImage | null = shot ? { src: photo(look.folder, shot), kind: "peca", alt: `${piece}, foto da peça sobre fundo branco` } : null;
-  const details = own ? [own, front, back] : [front, back];
-  return { images: { front: own ?? front, back, details }, colors: [{ ...INDIGO, images: details }] };
+  const second = look.backLabel === "Costas" ? "de costas" : look.backLabel.toLowerCase();
+  const own: ProductImage[] = (piecePhotos[slug] ?? []).map((id, i) => ({
+    src: photo(look.folder, id),
+    kind: "look",
+    fit: "cover",
+    alt: `${piece}, foto ${i + 1} da peça, na campanha do look ${look.name}`,
+  }));
+  const front: ProductImage = { src: look.front, kind: "look", fit: look.fit, alt: `${piece} no look ${look.name}, de frente` };
+  const back: ProductImage = { src: look.back, kind: "look", fit: look.fit, alt: `${piece} no look ${look.name}, ${second}` };
+  const details = [...own, front, back].filter((img, i, all) => all.findIndex((o) => o.src === img.src) === i);
+  return { images: { front: details[0], back: details[1] ?? back, details }, colors: [{ ...INDIGO, images: details }] };
 }
 
-type RemanesceInput = Omit<Product, "collection" | "colors" | "images" | "composition" | "care" | "color" | "isNew"> & {
-  shot: "topo" | "inferior" | "peca" | "faixa" | null;
-};
+type RemanesceInput = Omit<Product, "collection" | "colors" | "images" | "composition" | "care" | "color" | "isNew">;
 
 const remanesce = (p: RemanesceInput): Product => {
-  const { shot, ...rest } = p;
-  const pics = pieceImages(p.look!, p.name, shot);
-  return { ...rest, collection: "remanesce", color: INDIGO.name, composition: DENIM, care: CARE_DENIM, isNew: false, ...pics };
+  const pics = pieceImages(p.slug, p.look!, p.name);
+  return { ...p, collection: "remanesce", color: INDIGO.name, composition: DENIM, care: CARE_DENIM, isNew: false, ...pics };
 };
 
 const remanesceProducts: Product[] = [
@@ -127,8 +135,7 @@ const remanesceProducts: Product[] = [
     name: "Jaqueta Raiz",
     category: "jaquetas",
     look: 5,
-    shot: "topo",
-    price: 104747,
+    price: 99365,
     short: "Jaqueta cropped de gola alta, com pregas na frente e nas costas, zíper escondido por vista e travetes em linha vermelha.",
     story:
       "Por dentro, o forro é vermelho, como o pinhão guardado na pinha. As pregas descem pela frente e pelas costas e se prendem em travetes vermelhos; barra e punhos de 4 cm fecham a silhueta ampla das mangas.",
@@ -142,8 +149,7 @@ const remanesceProducts: Product[] = [
     name: "Cropped Raiz",
     category: "tops",
     look: 5,
-    shot: "faixa",
-    price: 62691,
+    price: 59470,
     short: "Top cropped com pregas frontais, alças finas e amarração nas costas em tecido bordô.",
     story: "A camada de baixo do look Raiz. As pregas da frente repetem o desenho da jaqueta, e a amarração bordô nas costas ajusta a peça ao corpo.",
     details: ["Pregas frontais", "Alças", "Amarração traseira em tecido bordô"],
@@ -156,8 +162,7 @@ const remanesceProducts: Product[] = [
     name: "Calça Raiz",
     category: "calcas",
     look: 5,
-    shot: "inferior",
-    price: 116290,
+    price: 110315,
     short: "Calça de pregas com bolso faca e martingale de botão para ajustar o cós, marcada por travetes vermelhos.",
     story: "As pregas correm pelas laterais como seiva, presas em travetes vermelhos que só aparecem quando o corpo se move. Pernas amplas, bolso faca e martingale com botão para ajustar a cintura.",
     details: ["Pregas com travetes vermelhos", "Bolso faca", "Martingale com botão para ajuste no cós", "Barra de 1,5 cm"],
@@ -171,8 +176,7 @@ const remanesceProducts: Product[] = [
     name: "Vestido Semente",
     category: "vestidos",
     look: 2,
-    shot: "peca",
-    price: 159026,
+    price: 150857,
     short: "Vestido midi de decote arredondado, com pregas na frente e nas costas presas por travetes vermelhos.",
     story: "Cada losango é uma semente guardada. As pregas se encontram em travetes vermelhos, pequenos pontos de vida presos no denim, e a barra termina em pontas, como a pinha madura.",
     details: ["Decote arredondado", "Pregas na frente e nas costas", "Travetes vermelhos", "Zíper invisível na lateral"],
@@ -186,8 +190,7 @@ const remanesceProducts: Product[] = [
     name: "Cropped Curiaçu",
     category: "tops",
     look: 3,
-    shot: "topo",
-    price: 76438,
+    price: 72511,
     short: "Colete cropped de gola, com fecho frontal em zíper e camadas sobrepostas feitas do próprio tecido.",
     story: "Curiaçu era o mais alto da tribo e, ferido, virou a primeira araucária. As camadas descem pelo corpo como galhos, e o zíper frontal mantém a peça de pé, reta como um tronco.",
     details: ["Gola", "Fecho frontal com zíper", "Camadas sobrepostas do próprio tecido", "Pala reta"],
@@ -200,8 +203,7 @@ const remanesceProducts: Product[] = [
     name: "Calça Curiaçu",
     category: "calcas",
     look: 3,
-    shot: "inferior",
-    price: 113006,
+    price: 107201,
     short: "Calça wide leg de cintura alta com camadas sobrepostas descendo pelas laterais.",
     story: "As camadas, cortadas do próprio denim, descem pelas laterais como galhos que parecem flechas cravadas no tronco. Força e sacrifício na mesma linha vertical.",
     details: ["Modelagem wide leg", "Camadas sobrepostas nas laterais", "Bolso relógio", "Barra de 1,5 cm"],
@@ -215,8 +217,7 @@ const remanesceProducts: Product[] = [
     name: "Cropped Guacira",
     category: "tops",
     look: 4,
-    shot: "topo",
-    price: 88643,
+    price: 84089,
     short: "Top cropped com prega invertida, gola alta com fecho por botão e amarração nas costas em tecido bordô.",
     story: "Guacira procurou Curiaçu na mata e virou gralha-azul. A prega invertida guarda o vermelho por dentro; por fora, só a gola alta e o desenho limpo do denim.",
     details: ["Prega invertida frontal", "Gola alta com fecho por botão", "Sem alças", "Amarração traseira em tecido bordô"],
@@ -229,8 +230,7 @@ const remanesceProducts: Product[] = [
     name: "Bermuda Guacira",
     category: "shorts",
     look: 4,
-    shot: "inferior",
-    price: 103782,
+    price: 98450,
     short: "Bermuda com pregas e ajuste no cós, bolso faca e martingale de botão.",
     story: "Pregas com o vermelho por dentro, que aparece só no movimento. Bolso faca, bolso chapado com detalhe e martingale com botão para ajustar a cintura.",
     details: ["Pregas com tecido interno vermelho", "Bolso faca", "Bolso chapado com detalhe", "Martingale com botão", "Barra de 1,5 cm"],
@@ -244,8 +244,7 @@ const remanesceProducts: Product[] = [
     name: "Cropped Gralha",
     category: "tops",
     look: 1,
-    shot: "topo",
-    price: 86448,
+    price: 82007,
     short: "Top de uma alça só, com camadas removíveis presas por botões, como uma asa aberta.",
     story: "As camadas sobem por um ombro como penas de uma asa. São removíveis: presas por botões de massa em elástico, deixam o top liso quando a ocasião pede.",
     details: ["Uma alça", "Camadas removíveis", "Botões de massa em elástico", "Recortes de modelagem"],
@@ -258,8 +257,7 @@ const remanesceProducts: Product[] = [
     name: "Saia Gralha",
     category: "saias",
     look: 1,
-    shot: "inferior",
-    price: 94131,
+    price: 89295,
     short: "Saia de barra assimétrica com pala em V e cascata de camadas sobrepostas no quadril.",
     story: "A cascata de camadas desce pelo quadril como a gralha em voo. As camadas são cortadas do próprio tecido, e a barra assimétrica deixa a saia sempre em movimento.",
     details: ["Barra assimétrica", "Pala em V", "Camadas sobrepostas do próprio tecido"],
@@ -273,8 +271,7 @@ const remanesceProducts: Product[] = [
     name: "Cropped Pinha",
     category: "jaquetas",
     look: 6,
-    shot: "topo",
-    price: 64190,
+    price: 60843,
     short: "Jaqueta cropped de ombros vazados, gola alta, zíper e camadas sobrepostas nas mangas.",
     story: "As mangas são feitas de camadas, como escamas de uma pinha, e os ombros vazados deixam a peça leve. Gola alta e zíper frontal fecham a silhueta curta.",
     details: ["Ombros vazados", "Camadas sobrepostas nas mangas", "Gola alta", "Fecho com zíper"],
@@ -287,8 +284,7 @@ const remanesceProducts: Product[] = [
     name: "Capa Saia Pinha",
     category: "saias",
     look: 6,
-    shot: "inferior",
-    price: 56797,
+    price: 63943,
     short: "Saia removível de camadas, com fecho por botão na lateral e fenda frontal, para usar sobre o short.",
     story: "Uma capa de escamas que se veste por cima do short. O fecho lateral de botão permite tirar e pôr a saia em segundos; as pontas vermelhas aparecem entre as camadas.",
     details: ["Camadas sobrepostas do próprio tecido", "Fecho por botão na lateral", "Fenda frontal", "Removível"],
@@ -301,7 +297,6 @@ const remanesceProducts: Product[] = [
     name: "Short Pinha",
     category: "shorts",
     look: 6,
-    shot: null,
     price: 64839,
     short: "Short curto five pockets, com botão forrado e pala em V.",
     story: "A base do look Pinha: um five pockets curto e limpo, com botão forrado no mesmo denim, pronto para receber a capa de camadas ou para ser usado sozinho.",

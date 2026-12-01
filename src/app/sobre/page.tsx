@@ -4,7 +4,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { NextBlock } from "@/components/look/next-block";
 import { ScrollMotion } from "@/components/motion/scroll-motion";
 import { LooksIndex } from "@/components/page/looks-index";
-import { aboutStory, brand, conceptToPiece, denimCycle, manifesto } from "@/data/copy";
+import { aboutText, brand, conceptToPiece, denimCycle, manifesto } from "@/data/copy";
+import { photo } from "@/data/looks";
 import { asset } from "@/lib/paths";
 
 export const metadata: Metadata = {
@@ -21,42 +22,54 @@ export const metadata: Metadata = {
  * A abertura repete o pôster do menu: título no alto e três fotos no pé.
  */
 
-type Frame = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
-
-const frames: Record<Frame, string> = {
-  1: "Modelo de cabelos cacheados em jaqueta e calça de denim, fotografada de baixo entre prédios, em preto e branco.",
-  2: "Retrato de perfil sobre fundo laranja: cabelo ruivo curto e a gola alta coberta de escamas de denim.",
-  3: "Modelo recostada num sofá branco, com top e saia de escamas de denim, em preto e branco.",
-  4: "Modelo agachada sobre as pedras à beira-mar, com top e pantalona de escamas de denim.",
-  5: "Modelo deitada num divã de couro sobre fundo vermelho, com o look de escamas e o vermelho por dentro; uma pinha no chão.",
-  6: "Modelo sentada numa poltrona de couro, com vestido de denim, e uma pinha no chão, em preto e branco.",
-  7: "Papel de seda azul-claro estampado com o nome da coleção Remanesce.",
-  8: "Fita de cetim creme com um bordado dourado, sobre fundo azul.",
-  9: "Sacola de algodão azul-marinho com o nome da coleção Remanesce, segurada pelas alças.",
-};
+/* Fotos reais da campanha (public/images/pecas/<look>/<N>): as mesmas das páginas das peças. */
+const frames = {
+  capa1: { src: photo("raiz", "557"), alt: "Modelo com a Jaqueta Raiz e a Calça Raiz na mata, de braço erguido." },
+  capa2: { src: photo("curiacu", "306"), alt: "Retrato com o Cropped Curiaçu: gola de camisa e zíper, diante de um tronco caído." },
+  capa3: { src: photo("gralha", "118"), alt: "Modelo agachada entre folhas de palmeira, com o top e a saia de camadas do look Gralha." },
+  dupla1: { src: photo("raiz", "600"), alt: "Costas do Cropped Raiz: amarração vermelha cruzada sobre a Calça Raiz, com uma pinha no bolso." },
+  dupla2: { src: photo("guacira", "428"), alt: "Costas do Cropped Guacira: amarração vermelha sobre a pele, acima da Bermuda Guacira." },
+} as const;
 
 /** Foto editorial: a moldura se abre ao entrar na tela e a imagem anda um pouco (parallax). */
-function Photo({ n, className = "", ratio = "aspect-[3/4]", parallax = 0.06, sizes = "(min-width: 1025px) 30vw, 100vw" }: {
-  n: Frame;
+function Photo({ frame, className = "", ratio = "aspect-[3/4]", parallax = 0.06, sizes = "(min-width: 1025px) 30vw, 100vw" }: {
+  frame: { src: string; alt: string };
   className?: string;
   ratio?: string;
   parallax?: number;
   sizes?: string;
 }) {
-  const src = asset(`/images/sobre/frame-${n}-1600.webp`);
   return (
     <div data-reveal="image" className={`relative overflow-hidden bg-panel ${ratio} ${className}`}>
       <div data-parallax={parallax} className="absolute inset-x-0 -inset-y-[8%]">
         <img
-          src={src}
-          srcSet={`${asset(`/images/sobre/frame-${n}-800.webp`)} 800w, ${src} 1600w`}
+          src={frame.src}
+          srcSet={`${frame.src.replace(/-1600\.webp$/, "-800.webp")} 800w, ${frame.src} 1600w`}
           sizes={sizes}
-          alt={frames[n]}
+          alt={frame.alt}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover"
         />
       </div>
+    </div>
+  );
+}
+
+/*
+ * Mockups das etiquetas (arte da equipe, "tg aviva.pdf"): mostrados inteiros, sem corte nem
+ * parallax, sobre o cinza de produto (o branco da arte some com mix-blend-multiply).
+ */
+const tags = [
+  { file: "etiqueta-tag", label: "Tag · 59 × 88 mm", alt: "Tag da Aviva: frente com o monograma e o logotipo, verso com o certificado de garantia, e o pingente vermelho no cordão." },
+  { file: "etiqueta-costura", label: "Etiqueta de costura · 18 × 80 mm", alt: "Etiqueta de costura bege com o logotipo AVIVA em preto." },
+  { file: "etiqueta-couro", label: "Etiqueta de couro · 40 × 65 mm", alt: "Etiqueta de couro marrom com o logotipo AVIVA gravado." },
+] as const;
+
+function Mockup({ file, alt }: { file: string; alt: string }) {
+  return (
+    <div data-reveal="image" className="relative grid aspect-[3/4] place-items-center overflow-hidden bg-panel p-[12%]">
+      <img src={asset(`/images/sobre/${file}.webp`)} alt={alt} loading="lazy" decoding="async" className="max-h-full w-full object-contain mix-blend-multiply" />
     </div>
   );
 }
@@ -88,14 +101,12 @@ const section = "grid-site mt-[clamp(160px,22vw,400px)] gap-y-12";
 const title = "font-display font-extralight";
 const sections = [
   { id: "marca", label: "A Aviva" },
-  { id: "lenda", label: "A lenda" },
   { id: "tempo", label: "Permanência e renascimento" },
   { id: "cuidado", label: "O cuidado" },
   { id: "looks", label: "Os seis looks" },
 ];
 
 export default function AboutPage() {
-  const story = aboutStory;
   const pack = denimCycle.find((d) => d.title === "A embalagem")!;
 
   return (
@@ -125,8 +136,8 @@ export default function AboutPage() {
 
         {/* Três fotos no pé (as mesmas do cartão "sobre nós" no menu). */}
         <div className="col-span-6 grid grid-cols-3 gap-[var(--gap)] lg:col-span-7">
-          {([1, 2, 3] as const).map((n) => (
-            <Photo key={n} n={n} ratio="aspect-[4/5]" parallax={0.04} sizes="(min-width: 1025px) 16vw, 33vw" />
+          {([frames.capa1, frames.capa2, frames.capa3] as const).map((fr) => (
+            <Photo key={fr.src} frame={fr} ratio="aspect-[4/5]" parallax={0.04} sizes="(min-width: 1025px) 16vw, 33vw" />
           ))}
         </div>
         <p data-reveal="up" className="t-lead col-span-6 max-w-[26em] self-end text-secondary lg:col-span-3 lg:col-start-12">
@@ -144,22 +155,16 @@ export default function AboutPage() {
         </h2>
 
         <figure className="col-span-5 mt-16 lg:col-span-4 lg:col-start-2 lg:mt-40">
-          <Photo n={2} ratio="aspect-[2/3]" parallax={0.08} />
-          <Caption page="p. 02">Retrato · gola de escamas</Caption>
+          <Photo frame={frames.capa2} ratio="aspect-[2/3]" parallax={0.08} />
+          <Caption page="p. 02">Retrato · Cropped Curiaçu</Caption>
         </figure>
 
         <div className="t-body col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-[clamp(240px,24vw,420px)]">
-          <p data-reveal="up" className="t-lead dropcap">
-            Cada peça nasce do que já existe: o tecido que dura, a técnica que atravessa gerações, a paisagem do Paraná. Trabalhamos
-            com denim 99% algodão e 1% elastano, escolhido por durar, para ser usado por muitos anos e atravessar estações, não tendências.
-          </p>
-          <p data-reveal="up" className="mt-6 text-secondary">
-            Remanesce, nossa primeira coleção, nasce da pinha da araucária e da lenda indígena de Curiaçu e Guacira. As escamas da
-            pinha viram camadas de jeans; o vermelho do pinhão aparece só por dentro, nos travetes e no forro. {manifesto[1]}
-          </p>
-          <p data-reveal="up" className="mt-6 text-secondary">
-            {manifesto[2]} {manifesto[3]}
-          </p>
+          {aboutText.map((p, i) => (
+            <p key={p} data-reveal="up" className={i === 0 ? "t-lead dropcap" : "mt-6 text-secondary"}>
+              {p}
+            </p>
+          ))}
         </div>
 
         <p data-reveal="up" className={`${title} display-s col-span-6 mt-24 italic lg:col-span-5 lg:col-start-9 lg:mt-40`}>
@@ -167,102 +172,20 @@ export default function AboutPage() {
         </p>
       </section>
 
-      {/* Página dupla: a foto horizontal, recuada das margens, com branco em volta. */}
+      {/* Página dupla: duas fotos verticais lado a lado, recuadas das margens, com branco em volta. */}
       <figure className="grid-site mt-[clamp(160px,22vw,400px)]">
         <div className="col-span-6 lg:col-span-10 lg:col-start-3">
-          <Photo n={5} ratio="aspect-[5757/4608]" parallax={0.08} sizes="(min-width: 1025px) 70vw, 100vw" />
-          <Caption page="pp. 03–04">O vermelho escondido sob as escamas</Caption>
+          <div className="grid grid-cols-2 gap-[var(--gap)]">
+            <Photo frame={frames.dupla1} ratio="aspect-[2/3]" parallax={0.08} sizes="(min-width: 1025px) 35vw, 50vw" />
+            <Photo frame={frames.dupla2} ratio="aspect-[2/3]" parallax={0.08} sizes="(min-width: 1025px) 35vw, 50vw" />
+          </div>
+          <Caption page="pp. 03–04">O vermelho por dentro · Cropped Raiz e Cropped Guacira</Caption>
         </div>
       </figure>
 
-      {/* ------------------------------------------------------------ 02 A lenda */}
-      <article aria-labelledby="lenda-titulo" className={section}>
-        <Folio n="02" id="lenda">
-          A lenda que nos inspira
-        </Folio>
-
-        <header className="col-span-6 mt-8 lg:col-span-9 lg:mt-16">
-          <p className="label text-muted">
-            Por {story.source} · {story.date}
-          </p>
-          <h2 id="lenda-titulo" data-reveal="up" className={`${title} display-l mt-8 text-balance`}>
-            {story.title}
-          </h2>
-          <p data-reveal="up" className={`${title} display-s mt-8 italic text-secondary`}>
-            {story.subtitle}
-          </p>
-        </header>
-
-        <div className="col-span-5 mt-12 lg:col-span-4 lg:mt-32">
-          <div className="lg:sticky lg:top-[calc(var(--header-h)+32px)]">
-            <Photo n={1} ratio="aspect-[2/3]" parallax={0.05} />
-            <Caption page="p. 05">Folclore brasileiro</Caption>
-          </div>
-        </div>
-
-        <div className="t-body col-span-6 space-y-6 lg:col-span-4 lg:col-start-8 lg:mt-32">
-          {story.intro.map((p, i) => (
-            <p key={p} data-reveal="up" className={i === 0 ? "t-lead dropcap" : "text-secondary"}>
-              {p}
-            </p>
-          ))}
-          <p data-reveal="up" className="text-secondary">
-            {story.context}
-          </p>
-        </div>
-
-        <figure className="col-span-6 mt-24 lg:col-span-10 lg:col-start-3 lg:mt-[clamp(200px,20vw,360px)]">
-          <blockquote data-reveal="up" className={`${title} display-m italic`}>
-            <p>“{story.quote.text}”</p>
-          </blockquote>
-          <figcaption className="label mt-8">
-            — {story.quote.author}, <span className="text-muted">{story.quote.role}</span>
-          </figcaption>
-        </figure>
-
-        <h3 data-reveal="up" className={`${title} display-l col-span-6 mt-24 lg:col-span-8 lg:mt-[clamp(200px,20vw,360px)]`}>
-          {story.question}
-        </h3>
-
-        {story.legend.map((part, i) => {
-          const photo = ([3, 4, 6] as const)[i];
-          const names = ["Curiaçu e Guacira", "A primeira araucária", "A gralha-azul"];
-          return (
-            <section key={part.heading} aria-labelledby={`lenda-${i}`} className="col-span-full mt-16 grid grid-cols-subgrid gap-y-8 lg:mt-40">
-              <h4 id={`lenda-${i}`} className="col-span-6 border-t border-line pt-3 lg:col-span-3">
-                <span className="label block tabular-nums text-muted">{String(i + 1).padStart(2, "0")}</span>
-                <span className={`${title} display-s mt-3 block`}>{part.heading}</span>
-              </h4>
-              <div className="t-body col-span-6 space-y-6 border-t border-line pt-3 lg:col-span-4 lg:col-start-5">
-                {part.paragraphs.map((p) => (
-                  <p key={p} data-reveal="up">
-                    {p}
-                  </p>
-                ))}
-              </div>
-              <figure className={`col-span-4 lg:col-span-3 lg:col-start-11 ${i === 1 ? "lg:mt-24" : ""}`}>
-                <Photo n={photo} ratio="aspect-[3/4]" parallax={0.07} sizes="(min-width: 1025px) 22vw, 66vw" />
-                <Caption page={`p. ${String(6 + i).padStart(2, "0")}`}>{names[i]}</Caption>
-              </figure>
-            </section>
-          );
-        })}
-
-        {/* A gralha-azul pousada no fio, como na sacola. */}
-        <div className="col-span-6 mt-24 lg:col-span-8 lg:col-start-5 lg:mt-32" aria-hidden>
-          <div className="flex justify-end border-b border-fg">
-            <img src={asset("/images/marca/bird.svg")} alt="" width={568} height={480} className="mr-[10%] h-auto w-24 md:w-32" />
-          </div>
-        </div>
-        <p className="t-caption col-span-6 max-w-[48em] text-muted lg:col-span-5 lg:col-start-5">
-          Fonte: reportagem da {story.source}, publicada em {story.date}. Texto organizado em seções pela Aviva; a lenda é de origem
-          indígena e não é de autoria da marca.
-        </p>
-      </article>
-
-      {/* ------------------------------------------- 03 Permanência e renascimento */}
+      {/* ------------------------------------------- 02 Permanência e renascimento */}
       <section aria-labelledby="tempo-titulo" className={section}>
-        <Folio n="03" id="tempo">
+        <Folio n="02" id="tempo">
           Permanência e renascimento
         </Folio>
         <h2 id="tempo-titulo" className="sr-only">
@@ -309,35 +232,34 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* --------------------------------------------------------- 04 O cuidado */}
+      {/* --------------------------------------------------------- 03 O cuidado */}
       <section aria-labelledby="cuidado-titulo" className={section}>
-        <Folio n="04" id="cuidado">
+        <Folio n="03" id="cuidado">
           O cuidado
         </Folio>
         <h2 id="cuidado-titulo" data-reveal="up" className={`${title} display-l col-span-6 mt-8 lg:col-span-6 lg:mt-16`}>
           até a embalagem volta à terra
         </h2>
         <p data-reveal="up" className="t-body col-span-6 max-w-[30em] text-secondary lg:col-span-4 lg:col-start-10 lg:mt-16 lg:self-end">
-          {pack.text} O papel de seda leva o logotipo, a fita leva a Sugar apple e a sacola de algodão fica com você.
+          {pack.text} A tag, a etiqueta de costura e a etiqueta de couro levam o monograma e o logotipo AVIVA.
         </p>
 
-        {(
-          [
-            { n: 7, label: "Papel de seda", col: "lg:col-span-3 lg:col-start-1 lg:mt-32" },
-            { n: 8, label: "Fita com a Sugar apple", col: "lg:col-span-3 lg:col-start-6 lg:mt-[clamp(240px,22vw,400px)]" },
-            { n: 9, label: "Sacola de algodão", col: "lg:col-span-3 lg:col-start-11 lg:mt-48" },
-          ] as const
-        ).map((p, i) => (
-          <figure key={p.n} className={`col-span-4 md:col-span-2 ${i === 1 ? "col-start-3 md:col-start-auto" : ""} ${p.col}`}>
-            <Photo n={p.n} ratio="aspect-[3/4]" parallax={0.05} sizes="(min-width: 1025px) 22vw, 66vw" />
-            <Caption page={`p. ${String(9 + i).padStart(2, "0")}`}>{p.label}</Caption>
+        {tags.map((t, i) => (
+          <figure
+            key={t.file}
+            className={`col-span-4 md:col-span-2 ${i === 1 ? "col-start-3 md:col-start-auto" : ""} ${
+              ["lg:col-span-3 lg:col-start-1 lg:mt-32", "lg:col-span-3 lg:col-start-6 lg:mt-[clamp(240px,22vw,400px)]", "lg:col-span-3 lg:col-start-11 lg:mt-48"][i]
+            }`}
+          >
+            <Mockup file={t.file} alt={t.alt} />
+            <Caption page={`p. ${String(5 + i).padStart(2, "0")}`}>{t.label}</Caption>
           </figure>
         ))}
       </section>
 
-      {/* ------------------------------------------------------ 05 Os seis looks */}
+      {/* ------------------------------------------------------ 04 Os seis looks */}
       <section aria-labelledby="looks-titulo" className={section}>
-        <Folio n="05" id="looks">
+        <Folio n="04" id="looks">
           Os seis looks
         </Folio>
         <h2 id="looks-titulo" data-reveal="up" className="t-lead col-span-6 mt-8 max-w-[26em] lg:col-span-4 lg:mt-16">
@@ -353,7 +275,7 @@ export default function AboutPage() {
         kicker="próxima página"
         title="contato"
         href="/contato"
-        image={{ src: asset("/images/sobre/frame-7-1600.webp"), alt: frames[7], fit: "cover" }}
+        image={{ src: photo("semente", "680"), alt: "Modelo com o Vestido Semente na mata, tocando uma folha de palmeira.", fit: "cover" }}
       />
       <SiteFooter />
       <ScrollMotion />

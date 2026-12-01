@@ -16,8 +16,8 @@ export type Edit = {
   line: string;
   description: string;
   manifesto: string;
-  film: { poster: string; video?: string };
-  image: { front: string; back: string; alt: string; backAlt: string; fit: "cover" | "contain" };
+  film: { poster: string; pair?: string; video?: string };
+  image: { front: string; back: string; alt: string; backAlt: string; backLabel: string; fit: "cover" | "contain" };
   pieces: Product[];
   /** Lado da imagem do primeiro bloco de peça; os seguintes alternam. */
   startSide: "left" | "right";
@@ -44,7 +44,8 @@ export const edits: Edit[] = ordered.map<Edit>((look, i) => ({
     front: look.front,
     back: look.back,
     alt: `Look ${look.name}, de frente: ${look.description}`,
-    backAlt: `Look ${look.name}, de costas`,
+    backAlt: `Look ${look.name}, ${look.backLabel === "Costas" ? "de costas" : look.backLabel.toLowerCase()}`,
+    backLabel: look.backLabel,
     fit: look.fit,
   },
   pieces: products.filter((p) => p.look === look.number),
