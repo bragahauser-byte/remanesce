@@ -36,7 +36,7 @@ export const desktopBanners: Banner[] = [
   desktop(1, "gralha", "Modelo de top de camadas de denim em um ombro e saia longa, olhando para o alto entre folhas de palmeira."),
   desktop(2, "curiacu", "Modelo deitada sobre um tronco caído na mata, com o colete e a calça de camadas do look Curiaçu."),
   desktop(3, "semente", "Modelo com o Vestido Semente encostada em uma folha de palmeira, de rosto corado."),
-  desktop(4, "pinha", "Detalhe do Cropped Pinha: gola alta, zíper e franzidos com pontos vermelhos, ombro vazado."),
+  desktop(4, "pinha", "Detalhe da Jaqueta Cropped Pinha: gola alta, zíper e franzidos com pontos vermelhos, ombro vazado."),
 ];
 
 export const mobileBanners: Banner[] = [

@@ -102,7 +102,7 @@ export const looks: Look[] = [
     backLabel: "Costas",
     fit: "cover",
     manifesto:
-      "Guacira procurou Curiaçu na mata e nunca o encontrou; Tupã a transformou em gralha-azul. Por fora, escamas de denim; por baixo, o vermelho que só aparece quando a saia se abre na fenda. É a memória que não se mostra inteira, mas sustenta tudo o que está à vista.",
+      "Guacira procurou Curiaçu na mata e nunca o encontrou; Tupã a transformou em gralha-azul. Por fora, escamas de denim; por baixo, o vermelho que só aparece quando as pregas nas laterais da bermuda se abrem com o movimento. É a memória que não se mostra inteira, mas sustenta tudo o que está à vista.",
     film: { poster: photo("guacira", "483"), pair: photo("guacira", "484") },
   },
   {

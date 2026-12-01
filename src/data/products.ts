@@ -268,7 +268,7 @@ const remanesceProducts: Product[] = [
   remanesce({
     slug: "cropped-pinha",
     code: "AVV-RMN-06-JAQ",
-    name: "Cropped Pinha",
+    name: "Jaqueta Cropped Pinha",
     category: "jaquetas",
     look: 6,
     price: 60843,
@@ -281,7 +281,7 @@ const remanesceProducts: Product[] = [
   remanesce({
     slug: "capa-saia-pinha",
     code: "AVV-RMN-06-SAI",
-    name: "Capa Saia Pinha",
+    name: "Saia Pinha",
     category: "saias",
     look: 6,
     price: 63943,
@@ -291,20 +291,42 @@ const remanesceProducts: Product[] = [
     sizes: letters([2, 3, 3, 2, 1]),
     createdAt: "2026-05-20",
   }),
-  remanesce({
-    slug: "short-pinha",
+  shortsAurora(),
+];
+
+/** Shorts Aurora (dez/2026): as ilustrações da equipe em três cores. */
+function shortsAurora(): Product {
+  const name = "Shorts Aurora";
+  const colors: ColorOption[] = [
+    { key: "azul", name: "Azul", hex: "#34476a" },
+    { key: "verde", name: "Verde", hex: "#2f4a2c" },
+    { key: "vermelho", name: "Vermelho", hex: "#6e2a26" },
+  ].map((t) => ({
+    ...t,
+    images: [{ src: asset(`/images/novas/shorts-aurora-${t.key}-800.webp`), kind: "peca" as const, alt: `${name}, ${t.name.toLowerCase()}, ilustração da peça` }],
+  }));
+  const first = colors[0];
+  return {
+    slug: "shorts-aurora",
     code: "AVV-RMN-06-SHO",
-    name: "Short Pinha",
+    name,
     category: "shorts",
     look: 6,
-    price: 64839,
-    short: "Short curto five pockets, com botão forrado e pala em V.",
-    story: "A base do look Pinha: um five pockets curto e limpo, com botão forrado no mesmo denim, pronto para receber a capa de camadas ou para ser usado sozinho.",
-    details: ["Five pockets", "Botão forrado", "Bolso chapado", "Pala em V", "Barra de 1,5 cm"],
+    collection: "remanesce",
+    price: 23682,
+    short: "Shorts curto five pockets em denim, com cós de passantes e fecho por botão e zíper.",
+    story: "Um five pockets curto e limpo, de cós com passantes e botão no mesmo tom do denim. Uma base simples para compor com as peças da coleção ou para ser usado sozinho.",
+    details: ["Five pockets", "Cós com passantes", "Fecho por botão e zíper", "Comprimento curto"],
+    colors,
+    color: first.name,
+    composition: DENIM,
+    care: CARE_DENIM,
+    images: { front: first.images[0], back: first.images[0], details: first.images },
     sizes: numbers([1, 2, 3, 3, 2, 1]),
+    isNew: false,
     createdAt: "2026-05-20",
-  }),
-];
+  };
+}
 
 /* ------------------------------------------------------- peças novas */
 
